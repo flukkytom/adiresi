@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_USER: adiresi
+          POSTGRES_PASSWORD: adiresi
+          POSTGRES_DB: adiresi_test
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd="pg_isready -U adiresi"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - name: Lint and test API
+        working-directory: apps/api
+        run: |
+          uv sync
+          uv run ruff check .
+          uv run pytest -x -q
+
+  sdks-and-web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: astral-sh/setup-uv@v4
+      - name: JS SDK tests
+        working-directory: sdks/js
+        run: node --test "test/**/*.test.mjs"
+      - name: Python SDK tests
+        working-directory: sdks/python
+        run: uv run --with pytest python -m pytest tests -q
+      - name: Frontend typecheck and build
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm -r typecheck
+          pnpm -r build

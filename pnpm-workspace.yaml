@@ -1,0 +1,9 @@
+packages:
+  - "apps/widget"
+  - "apps/capture"
+  - "apps/console"
+  - "apps/site"
+  - "packages/*"
+
+allowBuilds:
+  esbuild: true

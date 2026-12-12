@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Adiresi widget — dev</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  </head>
+  <body>
+    <h1>Adiresi widget dev page</h1>
+
+    <!-- This is exactly what a business would paste into their site.
+         VITE_DEMO_KEY is injected from .env (see .env.example) — never commit a real key. -->
+    <div
+      data-adiresi
+      data-api-url="http://localhost:8000"
+      data-api-key="%VITE_DEMO_KEY%"
+    ></div>
+    <script type="module" src="/src/index.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+# Adiresi
+
+> The Nigerian address layer. Adiresi resolves how Nigerians actually describe
+> where they live, whether free text, landmarks, Pidgin, Google Maps links or
+> dropped pins, into the official NIPOST building postcode, coordinates and a
+> confidence score. Built for checkout, onboarding and delivery products.
+
+## Product
+
+- Embeddable address-capture widget (one script tag, Shadow DOM, typeahead + pin confirm)
+- REST API: POST /v1/resolve, GET /v1/suggest, POST /v1/capture, POST /v1/cleanse,
+  signed webhooks, geo search/nearby/lookup
+- MCP server for AI agents: streamable HTTP at https://api.adiresi.com.ng/mcp
+  (authenticate with your Adiresi key in the X-API-Key header;
+  setup guide at https://adiresi.com.ng/mcp). Tools:
+  resolve_address, suggest_addresses, search_places, reverse_geocode,
+  nearby_postcodes, lookup_postcode, explain_postcode, lookup_legacy_zip,
+  create_capture_link, get_capture_status, watch_building
+- Capture links delivered via SMS / QR / any channel; pending-code tracking for
+  buildings NIPOST has not coded yet
+
+## Public tools
+
+- [Find my postcode](https://adiresi.com.ng/postcode): describe your building, get its code
+- [Geo explorer](https://adiresi.com.ng/geo): what's coded around a place
+- [Old zip → new code](https://adiresi.com.ng/zip): legacy six-digit postcode lookup
+
+## Docs
+
+- [API reference](https://api.adiresi.com.ng/docs): interactive OpenAPI explorer
+- [Features](https://adiresi.com.ng/features): full product surface
+- [Dashboard](https://console.adiresi.com.ng): sign in, get an API key, see your usage
+
+## Source
+
+Open-source codebase (MIT), built by a small team in Lagos:
+https://github.com/flukkytom/adiresi
+
+## Contact
+
+- General + collaboration: support@adiresi.com.ng
+- Legal: see https://adiresi.com.ng/terms and /privacy

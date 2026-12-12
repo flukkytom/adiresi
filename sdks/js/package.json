@@ -1,0 +1,38 @@
+{
+  "name": "@adiresi/sdk",
+  "version": "0.1.0",
+  "description": "JS client for the Adiresi API — Nigerian address resolution, NIPOST postcodes, geofencing and validation.",
+  "type": "module",
+  "main": "index.mjs",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs"
+    }
+  },
+  "files": [
+    "index.mjs",
+    "index.d.ts"
+  ],
+  "keywords": [
+    "nigeria",
+    "address",
+    "postcode",
+    "nipost",
+    "geocoding"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "homepage": "https://adiresi.com.ng",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flukkytom/adiresi.git",
+    "directory": "sdks/js"
+  }
+}

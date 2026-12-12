@@ -1,0 +1,118 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: "Sora", system-ui, -apple-system, sans-serif;
+  background: #0a0f0c;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+.card {
+  width: 100%;
+  max-width: 480px;
+  padding: 28px;
+  align-self: center;
+  background: #101a14;
+  border: 1px solid #1e3227;
+  border-radius: 20px;
+  margin: 16px;
+  color: #e8f0ea;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+.cap-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #9fb3a7;
+}
+.cap-beta {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #00c46a;
+  border: 1px solid rgba(0, 196, 106, 0.4);
+  border-radius: 999px;
+  padding: 2px 7px;
+}
+.logo-mark {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+h1 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+}
+.hint {
+  color: #9fb3a7;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.gps {
+  width: 100%;
+  padding: 11px;
+  border: 1.5px solid #00c46a;
+  border-radius: 12px;
+  background: transparent;
+  color: #00c46a;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 14px 0 8px;
+  transition: background 0.15s;
+}
+.gps:hover {
+  background: rgba(0, 196, 106, 0.08);
+}
+.gps:disabled {
+  opacity: 0.6;
+}
+.map {
+  height: 320px;
+  border-radius: 12px;
+  border: 1px solid #1e3227;
+  overflow: hidden;
+  margin: 12px 0;
+}
+.cta {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 12px;
+  background: #00c46a;
+  color: #04110a;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.cta:hover {
+  background: #00d977;
+}
+.cta:disabled {
+  opacity: 0.6;
+}
+.code {
+  font-family: ui-monospace, "SF Mono", monospace;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #7ee2b0;
+}
+.err {
+  color: #ff8a80;
+}
+p {
+  color: #9fb3a7;
+}

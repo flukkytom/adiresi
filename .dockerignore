@@ -1,0 +1,11 @@
+.git
+node_modules
+**/node_modules
+apps/*/.env
+apps/*/.env.*
+!apps/*/.env.example
+**/__pycache__
+**/.venv
+apps/site/dist
+apps/console/dist
+apps/capture/dist
